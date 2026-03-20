@@ -1,9 +1,349 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Intened</title>
-    </head>
-    <body>
-        <h1>This Is Intened</h1>
-    </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Intened</title>
+<meta name="description" content="Intened helps you reclaim your attention by requiring a moment of reflection before opening distracting apps. Set your purpose, set your time, stay in control."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Background orbs -->
+<div class="hero-bg" aria-hidden="true">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+</div>
+
+<!-- Navigation -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Intened</a>
+  <div class="nav-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" style="max-width: none; padding-left: 48px; padding-right: 48px;">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Focus &amp; Digital Wellbeing</div>
+    <h1>Use your phone with <em>intention,</em> not habit.</h1>
+    <p class="hero-sub">Intened blocks distracting apps until you set a clear purpose and time limit. A mindful pause between impulse and action.</p>
+    <div class="hero-actions">
+      <a href="#how-it-works" class="btn-primary">See how it works →</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- Phone mockup -->
+  <div class="hero-mockup" aria-hidden="true">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-app-icon">🔒</div>
+        <div class="phone-label">Before you open...</div>
+        <div class="phone-sublabel">Set your intention</div>
+        <div class="phone-input-box">
+          <div class="phone-input-label">What's your purpose?</div>
+          <div class="phone-input-val">Checking messages from family</div>
+        </div>
+        <div class="phone-input-box" style="margin-top: 4px;">
+          <div class="phone-input-label">Time limit</div>
+        </div>
+        <div class="phone-timer-row">
+          <div class="phone-timer-chip">5 min</div>
+          <div class="phone-timer-chip active">15 min</div>
+          <div class="phone-timer-chip">30 min</div>
+        </div>
+        <div class="phone-cta">Open with intention</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<!-- <div class="stats-row reveal" id="stats">
+  <div class="stat-item">
+    <div class="stat-num">4<span>h</span></div>
+    <div class="stat-desc">Average daily screen time for US adults</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">80<span>%</span></div>
+    <div class="stat-desc">Of phone pickups are habitual, not intentional</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">23<span>m</span></div>
+    <div class="stat-desc">To regain focus after a single distraction</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">2<span>x</span></div>
+    <div class="stat-desc">More productive with intentional technology use</div>
+  </div>
+</div> -->
+
+<!-- How it works -->
+<section id="how-it-works">
+  <div class="section-eyebrow reveal">How it works</div>
+  <h2 class="section-heading reveal">Three steps to <em>reclaim</em> your attention.</h2>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Choose your apps</div>
+      <p class="step-body">Select the apps you want to bring more mindfulness to — social media, video platforms, games. Intened will quietly guard them in the background.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">✍️</div>
+      <div class="step-title">Set your intention</div>
+      <p class="step-body">When you try to open a guarded app, Intened pauses you for a moment. Write why you're opening it and how long you actually need. A small act with big impact.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">⏱️</div>
+      <div class="step-title">Use your time, then return</div>
+      <p class="step-body">The app opens for exactly the time you requested. When your time is up, Intened gently closes access — no willpower required. Your phone, working for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features">
+  <div class="features-layout">
+    <div>
+      <div class="section-eyebrow reveal">Features</div>
+      <h2 class="section-heading reveal">Built for <em>real</em> people, not perfect ones.</h2>
+      <div class="features-list reveal">
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">OS-level app blocking</div>
+            <p class="feature-body">On iOS, we use Apple's Screen Time API — the same technology used by parental controls. Blocking is enforced at the operating system level, not by a fragile overlay.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">Friction, not prohibition</div>
+            <p class="feature-body">We're not trying to stop you from using apps. We're adding a moment of deliberate choice. You can always proceed — we just ask that you're honest with yourself first.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">Session journaling</div>
+            <p class="feature-body">Every intention you set is logged privately on your device. Over time, you'll see patterns in your habits — and in your growth.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
+            <div class="feature-title">iOS &amp; Android</div>
+            <p class="feature-body">Native blocking on both platforms — Screen Time API on iOS, Usage Stats and overlay protection on Android.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="features-visual reveal">
+      <div class="visual-card">
+        <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:16px;">Protected apps</p>
+        <div class="visual-apps">
+          <div class="visual-app blocked">📺<span class="block-badge">🔒</span></div>
+          <div class="visual-app blocked">📸<span class="block-badge">🔒</span></div>
+          <div class="visual-app blocked">🐦<span class="block-badge">🔒</span></div>
+          <div class="visual-app">📧</div>
+          <div class="visual-app blocked">🎵<span class="block-badge">🔒</span></div>
+          <div class="visual-app">📅</div>
+          <div class="visual-app">📖</div>
+          <div class="visual-app blocked">🎮<span class="block-badge">🔒</span></div>
+        </div>
+        <div class="visual-divider"></div>
+        <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:16px;">Today's active session</p>
+        <div class="visual-session">
+          <div>
+            <div class="session-label">Purpose set</div>
+            <div class="session-value">Checking messages</div>
+          </div>
+          <div class="session-badge">15 min ✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy section -->
+<!-- <div class="privacy-section" id="data-privacy">
+  <section>
+    <div>
+      <div class="section-eyebrow reveal">Privacy by design</div>
+      <h2 class="section-heading reveal" style="margin-bottom: 24px;">Your data stays on <em>your</em> device.</h2>
+      <p style="font-size:15px;color:var(--text2);max-width:420px;line-height:1.75;" class="reveal">
+        Intened was built from the ground up with privacy as the default. We don't collect personal data, we don't have servers receiving your session history, and we don't monetize your attention in any form.
+      </p>
+    </div>
+    <div class="privacy-cards reveal">
+      <div class="privacy-card">
+        <div class="privacy-icon">🚫</div>
+        <div>
+          <div class="privacy-card-title">No data collection</div>
+          <p class="privacy-card-body">We do not collect, transmit, or store any personal information, usage data, or session content on external servers.</p>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">📱</div>
+        <div>
+          <div class="privacy-card-title">On-device only</div>
+          <p class="privacy-card-body">Your intention logs, app selections, and usage history are stored exclusively in encrypted local storage on your device.</p>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">🔐</div>
+        <div>
+          <div class="privacy-card-title">Screen Time API — minimal access</div>
+          <p class="privacy-card-body">We use Apple's Family Controls framework solely to apply and lift app shields. We never read usage reports or screen time data.</p>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">📢</div>
+        <div>
+          <div class="privacy-card-title">No advertising</div>
+          <p class="privacy-card-body">Intened contains no third-party advertising SDKs, no tracking pixels, and no analytics services that identify individual users.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div> -->
+
+<!-- Privacy Policy -->
+<section id="privacy">
+  <div class="section-eyebrow reveal">Legal</div>
+  <h2 class="section-heading reveal">Privacy Policy</h2>
+  <p style="font-size:14px;color:var(--text3);margin-bottom: 48px;margin-top:-40px;" class="reveal">Last updated: March 2026</p>
+  <div class="policy-content reveal">
+    <div class="policy-block">
+      <h3>Overview</h3>
+      <p>Intened ("the App," "we," "our") is a digital wellbeing application for iOS and Android. This Privacy Policy describes how we handle information in connection with your use of the App.</p>
+    </div>
+    <!-- <div class="policy-block">
+      <h3>Information we do not collect</h3>
+      <ul>
+        <li>Personal identifiers (name, email, phone number, device ID)</li>
+        <li>Usage statistics or screen time reports</li>
+        <li>Content of your intention notes or session logs</li>
+        <li>List of apps you choose to block or protect</li>
+        <li>Location data of any kind</li>
+        <li>Crash reports sent to external servers</li>
+        <li>Behavioral or analytics data</li>
+      </ul>
+    </div> -->
+    <div class="policy-block">
+      <h3>Apple Screen Time API usage</h3>
+      <p>On iOS, the App uses Apple's Family Controls framework, which requires the <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px;">com.apple.developer.family-controls</code> entitlement.</p>
+      <p>We use this entitlement exclusively to apply and remove application shields via <code style="background:var(--bg3);padding:2px 6px;border-radius:4px;font-size:12px;">ManagedSettingsStore</code>. We do not access, read, or transmit Screen Time reports, usage data, or any Family Sharing information. All Screen Time interactions occur locally on your device.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Local storage</h3>
+      <p>The App stores the following data locally on your device, encrypted by the operating system:</p>
+      <ul>
+        <li>Your list of protected app selections (as opaque system tokens)</li>
+        <li>Your session intention notes (stored only in local app storage)</li>
+        <li>App preferences and settings</li>
+      </ul>
+      <p>This data never leaves your device. It can be deleted at any time by removing the App.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Server-Side Data</h3>
+      <p>Currently, the App does not transmit or store any user information on external servers.
+In the future, optional features may allow users to create an account and store data
+(such as intention notes or usage summaries) on secure servers.
+These features will be strictly opt-in, and users will be clearly informed before any data is collected or transmitted.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Third-party services</h3>
+      <p>Intened does not integrate any third-party analytics, advertising, crash reporting, or social login services. There are no SDKs in the App that transmit data to external parties.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Children's privacy</h3>
+      <p>The App does not knowingly collect any information from children under the age of 13. Since we collect no data from any user, this applies equally to all age groups.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Changes to this policy</h3>
+      <p>If we make material changes to this Privacy Policy, we will update the "last updated" date at the top of this page and notify users via an in-app notice on the next launch.</p>
+    </div>
+    <div class="policy-block">
+      <h3>Contact</h3>
+      <p>For any privacy-related questions or requests, please contact us at the email address listed in the Contact section of this page. We will respond within 5 business days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-layout">
+    <div>
+      <div class="section-eyebrow reveal">Get in touch</div>
+      <h2 class="section-heading reveal">We'd love to <em>hear</em> from you.</h2>
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val"><a href="mailto:yeonho@findthanks.dev">yeonho@findthanks.dev</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <div class="form-title">Send a Email</div>
+      <p class="form-sub">Questions, feedback, or partnership enquiries — we read every message.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Intened<em>.</em></div>
+  <div class="footer-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#privacy">Privacy Policy</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 FindThanks LLC. All rights reserved.</div>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger siblings
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal:not(.visible)'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+</script>
+</body>
 </html>
