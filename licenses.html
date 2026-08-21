@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intened — Third-Party Licenses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0b;
+            --surface: #171a20;
+            --surface-2: #1e222a;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-soft: rgba(255, 255, 255, 0.05);
+            --text: #e8e6e1;
+            --muted: #8b92a1;
+            --muted-2: #5f6675;
+            --amber: #dfa855;
+            --amber-dim: rgba(223, 168, 85, 0.12);
+            --teal: #5fb0ad;
+            --teal-dim: rgba(95, 176, 173, 0.12);
+            --radius: 14px;
+            --serif: 'Playfair Display', Georgia, serif;
+        }
+
+        * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            background-image:
+                radial-gradient(ellipse 900px 500px at 15% -10%, rgba(223, 168, 85, 0.06), transparent),
+                radial-gradient(ellipse 700px 500px at 100% 10%, rgba(95, 176, 173, 0.05), transparent);
+            background-attachment: fixed;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(16, 18, 22, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 48px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 70px;
+        }
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 20px;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+        }
+        .nav-logo .mark {
+            width: 22px; height: 22px; border-radius: 6px;
+            background: linear-gradient(145deg, var(--amber), #c98a3a);
+            display: inline-flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 4px 10px rgba(223,168,85,0.25);
+        }
+        .nav-logo .mark svg { width: 12px; height: 12px; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            font-size: 0.85rem; font-weight: 500;
+            color: var(--muted); text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+
+        /* SECTION */
+        .licenses-section { padding: 5rem 2rem 6rem; max-width: 900px; margin: 0 auto; }
+        .section-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem; font-weight: 500;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 1.1rem;
+        }
+        .section-eyebrow::before {
+            content: ''; width: 6px; height: 6px; border-radius: 50%;
+            background: var(--teal); box-shadow: 0 0 10px var(--teal);
+        }
+        .section-header h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 600; line-height: 1.15;
+            letter-spacing: -0.02em; color: var(--text);
+            margin-bottom: 0.9rem;
+        }
+        .section-header h1 em { font-style: italic; color: var(--amber); }
+        .section-header p {
+            color: var(--muted); font-size: 1rem; max-width: 540px; line-height: 1.75;
+        }
+
+        /* SUMMARY */
+        .license-summary {
+            display: flex; align-items: stretch; gap: 0;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.4rem 0; margin: 2.5rem 0 2rem;
+        }
+        .summary-stat { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+        .summary-num {
+            font-family: 'Fraunces', serif; font-size: 1.9rem; font-weight: 600;
+            color: var(--amber); line-height: 1;
+        }
+        .summary-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.68rem; font-weight: 500; color: var(--muted-2);
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .summary-divider { width: 1px; background: var(--border); }
+
+        /* FILTERS + SEARCH */
+        .license-controls {
+            display: flex; gap: 0.75rem; margin-bottom: 1.75rem; flex-wrap: wrap;
+        }
+        .license-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .filter-btn {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 100px;
+            padding: 0.5rem 1rem; font-family: 'Inter', sans-serif;
+            font-size: 0.8rem; font-weight: 500; color: var(--muted); cursor: pointer;
+            transition: all 0.18s; display: flex; align-items: center; gap: 0.4rem;
+        }
+        .filter-btn:hover { border-color: var(--amber); color: var(--text); }
+        .filter-btn.active { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+        .filter-count { font-size: 0.72rem; opacity: 0.7; font-family: 'IBM Plex Mono', monospace; }
+
+        .license-search-wrap { position: relative; flex: 1; min-width: 200px; }
+        .search-icon {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: var(--muted-2); pointer-events: none;
+        }
+        .license-search {
+            width: 100%; padding: 0.55rem 1rem 0.55rem 2.6rem;
+            border: 1px solid var(--border); border-radius: 100px;
+            font-family: 'Inter', sans-serif; font-size: 0.85rem; color: var(--text);
+            background: var(--surface); outline: none; transition: border-color 0.2s;
+        }
+        .license-search::placeholder { color: var(--muted-2); }
+        .license-search:focus { border-color: var(--teal); }
+
+        /* LIST */
+        .license-list { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 2.5rem; }
+        .license-entry {
+            background: var(--surface); border: 1px solid var(--border-soft);
+            border-radius: 12px; padding: 1.1rem 1.3rem;
+            transition: border-color 0.18s, background 0.18s;
+        }
+        .license-entry:hover { border-color: rgba(223,168,85,0.3); background: var(--surface-2); }
+        .license-entry-header {
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+        }
+        .lib-name-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
+        .lib-name {
+            font-family: 'Inter', sans-serif; font-size: 0.94rem; font-weight: 600;
+            color: var(--text);
+        }
+        .lib-version {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem; font-weight: 400; color: var(--muted);
+            background: var(--surface-2); padding: 0.12rem 0.5rem; border-radius: 100px;
+            border: 1px solid var(--border-soft);
+        }
+        .lib-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-top: 0.3rem; }
+        .license-meta { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
+        .license-badge {
+            display: inline-block; font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem; font-weight: 500;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--teal); background: var(--teal-dim);
+            border: 1px solid rgba(95,176,173,0.25);
+            padding: 0.22rem 0.6rem; border-radius: 100px; white-space: nowrap;
+        }
+        .license-badge.apache { color: var(--amber); background: var(--amber-dim); border-color: rgba(223,168,85,0.3); }
+        .lib-link {
+            display: flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; border-radius: 8px;
+            border: 1px solid var(--border);
+            color: var(--muted); text-decoration: none; transition: all 0.18s;
+        }
+        .lib-link:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-dim); }
+        .no-results { text-align: center; color: var(--muted-2); font-size: 0.88rem; padding: 2rem 0; display: none; }
+
+        /* FULL TEXT */
+        .license-text-block {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 1.2rem 1.4rem; margin-bottom: 0.9rem;
+        }
+        .license-text-block summary {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.86rem; font-weight: 600; color: var(--text);
+            cursor: pointer; list-style: none; display: flex;
+            align-items: center; gap: 0.55rem; user-select: none;
+        }
+        .license-text-block summary::-webkit-details-marker { display: none; }
+        .license-text-block summary::before {
+            content: '\25B6'; font-size: 0.6rem; color: var(--amber); transition: transform 0.2s;
+        }
+        .license-text-block[open] summary::before { transform: rotate(90deg); }
+        .license-text {
+            margin-top: 1rem; font-size: 0.81rem; color: var(--muted); line-height: 1.75;
+            border-top: 1px solid var(--border-soft); padding-top: 1rem;
+        }
+
+        .license-footer-note {
+            font-size: 0.82rem; color: var(--muted); line-height: 1.7;
+            padding: 1.2rem 1.4rem; background: var(--amber-dim);
+            border: 1px solid rgba(223,168,85,0.2); border-radius: var(--radius); margin-top: 1.5rem;
+        }
+        .license-footer-note a { color: var(--amber); font-weight: 500; text-decoration: none; }
+        .license-footer-note a:hover { text-decoration: underline; }
+
+        /* FOOTER */
+        footer { background: #0b0c0f; color: var(--muted-2); text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--border-soft); }
+        footer .footer-logo {
+            font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 600;
+            color: var(--amber); margin-bottom: 0.5rem;
+        }
+        footer p { font-size: 0.8rem; }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--amber); }
+
+        @media (max-width: 640px) {
+            .license-summary { flex-direction: column; gap: 1rem; padding: 1.4rem; }
+            .summary-divider { width: 60%; height: 1px; align-self: center; }
+            .nav-links { display: none; }
+            .license-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="#" class="nav-logo">
+            <!-- <span class="mark">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10.5V8a6 6 0 0 1 12 0v2.5" stroke="#101216" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="#101216"/>
+                </svg>
+            </span> -->
+            Intened
+        </a>
+        <ul class="nav-links">
+            <li><a href="/index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <section class="licenses-section">
+        <div class="section-header">
+            <p class="section-eyebrow">Open Source</p>
+            <h1>Built <em>with</em>...</h1>
+            <p>Intened is built on the shoulders of these open-source packages. We gratefully acknowledge their
+                authors and communities — each one below is here with intention, just like the apps you choose to
+                unlock.</p>
+        </div>
+
+        <div class="license-summary" id="licenseSummary"></div>
+
+        <div class="license-controls">
+            <div class="license-filters" id="licenseFilters"></div>
+            <div class="license-search-wrap">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="licenseSearch" class="license-search" placeholder="Search libraries..."
+                    oninput="searchLicenses(this.value)" />
+            </div>
+        </div>
+
+        <div class="license-list" id="licenseList"></div>
+        <p class="no-results" id="noResults">No libraries match that search.</p>
+
+        <details class="license-text-block">
+            <summary>MIT License — Full Text</summary>
+            <div class="license-text">
+                <p>Copyright (c) respective authors and contributors listed above.</p><br>
+                <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+                    associated documentation files (the "Software"), to deal in the Software without restriction,
+                    including without limitation the rights to use, copy, modify, merge, publish, distribute,
+                    sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+                    furnished to do so, subject to the following conditions:</p><br>
+                <p>The above copyright notice and this permission notice shall be included in all copies or
+                    substantial portions of the Software.</p><br>
+                <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+                    NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+                    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+                    DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+                    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+            </div>
+        </details>
+
+        <details class="license-text-block">
+            <summary>Apache License 2.0 — Full Text</summary>
+            <div class="license-text">
+                <p>Copyright (c) Microsoft Corporation and respective authors. All rights reserved.</p><br>
+                <p>Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+                    in compliance with the License. You may obtain a copy of the License at:</p><br>
+                <p><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener"
+                        style="color:var(--amber);">https://www.apache.org/licenses/LICENSE-2.0</a></p><br>
+                <p>Unless required by applicable law or agreed to in writing, software distributed under the License
+                    is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+                    or implied. See the License for the specific language governing permissions and limitations
+                    under the License.</p>
+            </div>
+        </details>
+
+        <p class="license-footer-note">
+            This list reflects direct dependencies as of the current app version. Transitive dependencies may
+            include additional open-source packages with their own license terms. Full license texts for each
+            library are available in the respective GitHub or npm pages linked above. For questions, contact <a
+                href="mailto:hello@intened.app">hello@intened.app</a>.
+        </p>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Intened</div>
+        <p style="margin-bottom: 0.5rem;">
+            <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp;
+            <a href="#">Contact</a>
+        </p>
+        <p>&copy; 2026 Intened. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const LIBRARIES = [
+            { name: "@expo/vector-icons", version: "15.1.1", license: "MIT", desc: "Bundles popular icon sets (Ionicons, Feather, and more) for use in Expo apps.", url: "https://github.com/expo/vector-icons" },
+            { name: "@react-native-async-storage/async-storage", version: "2.2.0", license: "MIT", desc: "Asynchronous, persistent key-value storage for React Native.", url: "https://github.com/react-native-async-storage/async-storage" },
+            { name: "@react-navigation/bottom-tabs", version: "7.18.17", license: "MIT", desc: "Bottom tab navigator, part of the React Navigation library.", url: "https://github.com/react-navigation/react-navigation" },
+            { name: "@react-navigation/native", version: "7.3.17", license: "MIT", desc: "Core routing and navigation library for React Native apps.", url: "https://github.com/react-navigation/react-navigation" },
+            { name: "@react-navigation/stack", version: "7.10.23", license: "MIT", desc: "Stack navigator with native-feeling transitions, built on React Navigation.", url: "https://github.com/react-navigation/react-navigation" },
+            { name: "@types/react", version: "19.2.18", license: "MIT", desc: "TypeScript type definitions for React.", url: "https://github.com/DefinitelyTyped/DefinitelyTyped" },
+            { name: "expo-dev-client", version: "55.0.38", license: "MIT", desc: "Custom development client for building and testing Expo apps.", url: "https://github.com/expo/expo" },
+            { name: "expo-font", version: "55.0.8", license: "MIT", desc: "Load and use custom fonts in Expo apps.", url: "https://github.com/expo/expo" },
+            { name: "expo-keep-awake", version: "55.0.8", license: "MIT", desc: "Prevents the device screen from sleeping, mainly during development.", url: "https://github.com/expo/expo" },
+            { name: "expo-linking", version: "55.0.17", license: "MIT", desc: "Handles deep links and URL schemes for navigating into the app.", url: "https://github.com/expo/expo" },
+            { name: "expo-navigation-bar", version: "55.0.16", license: "MIT", desc: "Controls the appearance and behavior of the Android navigation bar.", url: "https://github.com/expo/expo" },
+            { name: "expo-status-bar", version: "55.0.6", license: "MIT", desc: "Controls the appearance of the device status bar.", url: "https://github.com/expo/expo" },
+            { name: "expo-system-ui", version: "55.0.21", license: "MIT", desc: "Configures system-level UI such as the root view background color.", url: "https://github.com/expo/expo" },
+            { name: "expo", version: "55.0.29", license: "MIT", desc: "The framework and platform for universal React Native apps.", url: "https://github.com/expo/expo" },
+            { name: "react-native-gesture-handler", version: "2.30.1", license: "MIT", desc: "Native-driven gesture management for smooth, responsive touch interactions.", url: "https://github.com/software-mansion/react-native-gesture-handler" },
+            { name: "react-native-safe-area-context", version: "5.6.2", license: "MIT", desc: "Provides safe area inset information across devices and notches.", url: "https://github.com/th3rdwave/react-native-safe-area-context" },
+            { name: "react-native-screens", version: "4.23.0", license: "MIT", desc: "Native navigation primitives that improve screen transition performance.", url: "https://github.com/software-mansion/react-native-screens" },
+            { name: "react-native-svg", version: "15.15.3", license: "MIT", desc: "SVG rendering support for React Native components.", url: "https://github.com/software-mansion/react-native-svg" },
+            { name: "react-native", version: "0.83.10", license: "MIT", desc: "Framework for building native mobile apps using React.", url: "https://github.com/facebook/react-native" },
+            { name: "react", version: "19.2.0", license: "MIT", desc: "Library for building declarative, component-based user interfaces.", url: "https://github.com/facebook/react" },
+            { name: "typescript", version: "5.9.3", license: "Apache-2.0", desc: "Typed superset of JavaScript that compiles to plain JavaScript.", url: "https://github.com/microsoft/TypeScript" },
+        ];
+
+        let activeFilter = "All";
+        let activeSearch = "";
+
+        function renderSummary() {
+            const mit = LIBRARIES.filter(l => l.license === "MIT").length;
+            const apache = LIBRARIES.filter(l => l.license === "Apache-2.0").length;
+            document.getElementById("licenseSummary").innerHTML = `
+                <div class="summary-stat">
+                    <span class="summary-num">${LIBRARIES.length}</span>
+                    <span class="summary-label">Libraries</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">
+                    <span class="summary-num">${mit}</span>
+                    <span class="summary-label">MIT</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-stat">
+                    <span class="summary-num">${apache}</span>
+                    <span class="summary-label">Apache 2.0</span>
+                </div>
+            `;
+        }
+
+        function renderFilters() {
+            const licenses = ["All", ...new Set(LIBRARIES.map(l => l.license))];
+            document.getElementById("licenseFilters").innerHTML = licenses.map(lic => {
+                const count = lic === "All" ? LIBRARIES.length : LIBRARIES.filter(l => l.license === lic).length;
+                return `<button class="filter-btn ${lic === activeFilter ? 'active' : ''}" onclick="setFilter('${lic}')">
+                    ${lic} <span class="filter-count">${count}</span>
+                </button>`;
+            }).join("");
+        }
+
+        function renderList() {
+            const q = activeSearch.trim().toLowerCase();
+            const filtered = LIBRARIES.filter(l => {
+                const matchesFilter = activeFilter === "All" || l.license === activeFilter;
+                const matchesSearch = !q || l.name.toLowerCase().includes(q) || l.desc.toLowerCase().includes(q);
+                return matchesFilter && matchesSearch;
+            });
+
+            document.getElementById("noResults").style.display = filtered.length ? "none" : "block";
+
+            document.getElementById("licenseList").innerHTML = filtered.map(l => `
+                <div class="license-entry">
+                    <div class="license-entry-header">
+                        <div>
+                            <div class="lib-name-row">
+                                <span class="lib-name">${l.name}</span>
+                                <span class="lib-version">v${l.version}</span>
+                            </div>
+                            <p class="lib-desc">${l.desc}</p>
+                        </div>
+                        <div class="license-meta">
+                            <span class="license-badge ${l.license === 'Apache-2.0' ? 'apache' : ''}">${l.license}</span>
+                            <a class="lib-link" href="${l.url}" target="_blank" rel="noopener" aria-label="View ${l.name} on GitHub">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function setFilter(lic) {
+            activeFilter = lic;
+            renderFilters();
+            renderList();
+        }
+
+        function searchLicenses(value) {
+            activeSearch = value;
+            renderList();
+        }
+
+        renderSummary();
+        renderFilters();
+        renderList();
+    </script>
+</body>
+
+</html>
