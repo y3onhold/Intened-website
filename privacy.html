@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Intened</title>
+    <meta name="description" content="Intened's privacy policy — how we handle information on iOS and Android.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .policy-header {
+            padding: 24px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            position: relative;
+            z-index: 10;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            padding: 9px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border2);
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .home-btn:hover {
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: var(--bg2);
+        }
+
+        .home-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .policy-main {
+            position: relative;
+            z-index: 1;
+            padding: 88px 48px 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .policy-main .section-heading {
+            max-width: none;
+        }
+
+        .policy-updated {
+            font-size: 14px;
+            color: var(--text3);
+            margin: -40px 0 48px;
+        }
+
+        @media (max-width: 900px) {
+            .policy-header {
+                padding: 20px 24px;
+            }
+
+            .policy-main {
+                padding: 64px 24px 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background orbs, same as homepage -->
+    <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+    </div>
+
+    <header class="policy-header">
+        <a href="index.html" class="nav-logo">Intened</a>
+        <a href="index.html" class="home-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 10.5 12 3l9 7.5" />
+                <path d="M5 9.5V21h14V9.5" />
+            </svg>
+            Home
+        </a>
+    </header>
+
+    <main class="policy-main">
+        <div class="section-eyebrow">Legal</div>
+        <h1 class="section-heading">Privacy Policy</h1>
+        <p class="policy-updated">Last updated: August 2026</p>
+
+        <div class="policy-content">
+            <div class="policy-block">
+                <h3>Overview</h3>
+                <p>
+                    Intened ("the App," "we," "our") is a digital wellbeing application for iOS and Android.
+                    This Privacy Policy describes how we handle information in connection with your use of the App.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Apple Screen Time API Usage</h3>
+                <p>
+                    On iOS, Intened uses Apple's Family Controls framework, which requires the
+                    <code>com.apple.developer.family-controls</code> entitlement.
+                </p>
+                <p>
+                    We use Family Controls to allow you to select applications and to apply or remove application
+                    shields using Apple's <code>ManagedSettingsStore</code>. We do not access, read, or transmit
+                    Screen Time reports, detailed usage reports, or Family Sharing information. Screen Time
+                    interactions are performed locally on your device.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Local Storage</h3>
+                <p>Intened stores certain information locally on your device, including:</p>
+                <ul>
+                    <li>Your selected protected applications, represented by Apple's system-provided application tokens
+                    </li>
+                    <li>Your intention notes</li>
+                    <li>Your unlock session information</li>
+                    <li>Your manually added time sessions</li>
+                    <li>App preferences and settings</li>
+                </ul>
+                <p>
+                    This information is used only to provide Intened's features, such as managing protected
+                    applications, maintaining unlock sessions, and displaying your daily time timeline.
+                </p>
+                <p>
+                    This information is not transmitted to Intened or to third-party servers.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Data Collection and Sharing</h3>
+                <p>
+                    Intened currently does not collect or transmit personal information to external servers.
+                </p>
+                <p>
+                    We do not use third-party analytics, advertising, crash-reporting, social-login, or tracking
+                    services. Intened does not sell, rent, or share your information with third parties.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Data Retention and Deletion</h3>
+                <p>
+                    Because Intened does not transmit or store user information on external servers, we do not
+                    maintain a server-side copy of your Intened data.
+                </p>
+                <p>
+                    Information stored locally by the App remains on your device until it is deleted by the App
+                    or removed from the device. You can manage or revoke Intened's access to Apple Screen Time
+                    features through the appropriate iOS system settings.
+                </p>
+                <p>
+                    If you have questions about deleting or managing your data, you may contact us at the
+                    address below.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Children's Privacy</h3>
+                <p>
+                    Intened does not knowingly collect personal information from children or other users through
+                    external servers. Because Intened does not currently transmit user information to external
+                    servers, we do not maintain an online database of children's personal information.
+                </p>
+                <p>
+                    Parents or guardians who have questions about the use of Intened may contact us using the
+                    information below.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Changes to This Policy</h3>
+                <p>
+                    If we make material changes to this Privacy Policy, we will update the "Last updated" date
+                    at the top of this page. Where appropriate, we may also provide notice within the App.
+                </p>
+            </div>
+
+            <div class="policy-block">
+                <h3>Contact</h3>
+                <p>
+                    For privacy-related questions or requests, please contact:
+                </p>
+                <p>
+                    <a href="mailto:yeonho@findthanks.dev">yeonho@findthanks.dev</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-logo">Intened</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="footer-copy">© 2025 FindThanks LLC. All rights reserved.</div>
+    </footer>
+
+</body>
+
+</html>
