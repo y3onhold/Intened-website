@@ -773,3 +773,53 @@ footer {
 #contact {
     scroll-margin-top: 80px;
 }
+/* ── Official store badges ───────────────────────────────────── */
+/* Use Apple's and Google's unmodified badge files. Keep both the same
+   height (Google requires its badge to be >= the App Store badge) and
+   leave at least 1/4 of the badge height as clear space around each. */
+.store-badge {
+    display: inline-block;
+    line-height: 0;
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.store-badge:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.store-badge img {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+.hero-actions {
+    align-items: center;
+}
+
+.store-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#download .section-heading {
+    margin-bottom: 40px;
+}
+
+/* ── Screenshots inside "How it works" cards ─────────────────── */
+.step-shot {
+    margin-top: 28px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border2);
+    background: var(--bg);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+.step-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
